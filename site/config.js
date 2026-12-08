@@ -9,6 +9,7 @@ window.AGENTDROP_CONFIG = {
   CHAIN_ID: 56,
   CHAIN_NAME: "BNB Chain",
   // Read-only RPC for public campaign data (no wallet needed to browse).
-  READ_RPC: "https://bsc-dataseed.binance.org",
+  // publicnode: reachable from networks where binance.org domains are blocked.
+  READ_RPC: "https://bsc.publicnode.com",
   EXPLORER: "https://bscscan.com",
 };
