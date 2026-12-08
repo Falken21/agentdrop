@@ -3,7 +3,7 @@
 // with the deployed AgentDrop address, then redeploy the site. Nothing else changes.
 window.AGENTDROP_CONFIG = {
   // Placeholder until deployment (deploy day: swap this one value).
-  CONTRACT_ADDRESS: "0x0000000000000000000000000000000000000000",
+  CONTRACT_ADDRESS: "0x4ffa6b5711D54F7D05d77235F3Bb644676A94e7f",
   // Official Binance Agent ID (SPACE ID) contract on BNB Chain — the claim gate.
   AGENT_ID_ADDRESS: "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
   CHAIN_ID: 56,
