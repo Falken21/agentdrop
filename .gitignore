@@ -1,0 +1,13 @@
+# Foundry
+cache/
+out/
+broadcast/
+docs/
+
+# Lib is vendored for reproducibility of this submission snapshot
+# (forge-std + openzeppelin-contracts are kept in-repo on purpose)
+
+# Misc
+.DS_Store
+.env*
+*.log

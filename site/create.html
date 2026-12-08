@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Create a campaign — AgentDrop</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Create a campaign</h1>
+  <p class="tagline">Deposit tokens once — only Agent ID holders can claim them, one claim each.</p>
+  <nav>
+    <a href="index.html">Campaigns</a>
+    <a href="create.html">Create a campaign</a>
+    <button data-connect>Connect wallet</button>
+  </nav>
+  <div class="msg" data-wallet-msg></div>
+</header>
+<main>
+  <div class="panel">
+    <form id="create-form">
+      <label for="f-token">Token contract address (ERC-20 on BNB Chain)</label>
+      <input id="f-token" placeholder="0x…" autocomplete="off" required />
+      <label for="f-total">Total amount to deposit (in token units, e.g. 10000)</label>
+      <input id="f-total" placeholder="10000" autocomplete="off" required />
+      <label for="f-per">Amount per claim (in token units, e.g. 100)</label>
+      <input id="f-per" placeholder="100" autocomplete="off" required />
+      <label for="f-days">Campaign duration (days)</label>
+      <input id="f-days" placeholder="7" autocomplete="off" required />
+      <p><button type="submit">Approve &amp; create campaign</button></p>
+      <div class="msg" id="create-msg"></div>
+    </form>
+  </div>
+  <div class="warning">
+    <b>Before you create:</b> you will sign two transactions with your own wallet — a token approval and the
+    campaign creation that deposits your tokens into the AgentDrop contract. Tokens can only be recovered
+    after the campaign ends (or is fully claimed out), and only by this same creator address.
+    AgentDrop never takes a fee. Nothing here promises returns; run campaigns responsibly and check
+    your token's own rules and your local regulations.
+  </div>
+</main>
+<footer>
+  AgentDrop is an independent open-source project built for the Binance Wallet Agent ID Hackathon.
+  It is not affiliated with or endorsed by Binance.
+</footer>
+</body>
+</html>

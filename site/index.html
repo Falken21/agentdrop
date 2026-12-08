@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgentDrop — Sybil-proof claim campaigns for Agent ID holders</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>AgentDrop</h1>
+  <p class="tagline">Claim campaigns that bots can't farm. Only Binance <b>Agent ID</b> holders can claim — one person, one ID, one claim.</p>
+  <nav>
+    <a href="index.html">Campaigns</a>
+    <a href="create.html">Create a campaign</a>
+    <button data-connect>Connect wallet</button>
+  </nav>
+  <div class="msg" data-wallet-msg></div>
+</header>
+<main>
+  <div id="not-deployed" class="banner" style="display:none">
+    The AgentDrop contract is not deployed yet — this page will light up as soon as the contract address is configured.
+  </div>
+
+  <div class="panel">
+    <div class="stats" id="stats"><p class="meta">Loading on-chain stats…</p></div>
+  </div>
+
+  <h2>Open campaigns</h2>
+  <div id="campaigns"><p class="meta">Loading campaigns from BNB Chain…</p></div>
+
+  <div class="panel">
+    <h2>How it works</h2>
+    <ol>
+      <li>A project or community funds a campaign by depositing ERC-20 tokens into the open-source AgentDrop contract.</li>
+      <li>To claim, your wallet address must hold a <b>Binance Agent ID</b> — a non-transferable identity NFT (one per person). The contract checks <code>balanceOf(you) &gt; 0</code> on the official Agent ID contract before paying.</li>
+      <li>Each Agent ID address can claim <b>once per campaign</b>. Fresh wallets don't help: without an Agent ID they are rejected, and an Agent ID cannot be bought or transferred.</li>
+      <li>When a campaign ends, leftover tokens return to its creator. The contract has no owner and no admin — nobody can touch other people's campaigns.</li>
+    </ol>
+  </div>
+
+  <div class="warning">
+    <b>Please read — risks:</b> Claiming is free; you only pay the small BNB Chain gas fee from your own wallet.
+    Tokens distributed in campaigns are chosen by their creators and <b>may have no market value</b>.
+    Nothing on this page is financial advice and nothing here promises returns or profits.
+    Always verify the token contract address yourself before interacting.
+  </div>
+</main>
+<footer>
+  AgentDrop is an independent open-source project built for the Binance Wallet Agent ID Hackathon.
+  It is not affiliated with or endorsed by Binance. Contract and source code are public — verify before you trust.
+</footer>
+</body>
+</html>
